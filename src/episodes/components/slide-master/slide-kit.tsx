@@ -1,4 +1,4 @@
-import { ownRouteOf, type ComposedId } from '@/content-store/catalogue/record-routes';
+import { ownRouteOf, type PageId } from '@/content-store/catalogue/record-routes';
 import type { SlideLevel } from '@/episodes/lib/episode.pure';
 import { localizePath, type Locale } from '@/shared/lib/locale.pure';
 import type { ReactNode } from 'react';
@@ -16,7 +16,7 @@ export interface ReferenceLabels {
 }
 
 export type PageIdentity =
-  | { readonly episode: ComposedId; readonly route?: string }
+  | { readonly episode: PageId; readonly route?: string }
   | { readonly episode?: undefined; readonly route: string };
 
 export type EpisodeKitInput = PageIdentity & {

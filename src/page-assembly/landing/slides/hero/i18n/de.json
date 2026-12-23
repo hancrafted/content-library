@@ -1,0 +1,16 @@
+{
+  "promise": "Du wirst 10× so produktiv — wenn du lernst, zu <plan>planen,</plan> zu <spec>spezifizieren</spec> und zu <review>reviewen,</review> …",
+  "promotion": "Befördert von KI",
+  "episodes": "Erfahre, warum",
+  "open": "Deine Beförderung öffnen",
+  "skip": "Animation stoppen",
+  "motionHint": "Nähert sich der Mauszeiger „Erfahre, warum“, beginnt der Stapel zu schrumpfen; Mauszeiger oder Tastaturfokus darauf leeren ihn ganz. Außerhalb wächst er wieder.",
+  "tasks": {
+    "bug": "DEADLINE",
+    "ticket": "AUFGABE",
+    "release": "DEPLOY",
+    "tests": "PROJEKT",
+    "spec": "PLAN",
+    "review": "CODE REVIEW"
+  }
+}

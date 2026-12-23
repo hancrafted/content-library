@@ -1,0 +1,45 @@
+{
+  "title": "Selfbits",
+  "heading": "Beyond the demo. Into production.",
+  "caption": "Founding Engineer at Selfbits",
+  "metric": "5",
+  "unit": "factories across Europe",
+  "phases": {
+    "before": {
+      "label": "Before",
+      "title": "Production data",
+      "caption": "Orders needed to become usable OEE data."
+    },
+    "intervention": {
+      "label": "My contribution",
+      "title": "Build and pilot",
+      "caption": "Web, mobile and TV software, built and run."
+    },
+    "result": {
+      "label": "Result",
+      "title": "Software in use",
+      "caption": "200+ users, 3 HEPA lines piloted in 9 months."
+    }
+  },
+  "scope": "Scope & timing",
+  "scopeNote": "5 factories and 200+ users describe the total deployment in my CV. The nine-month milestone covers the 3-line, 2-factory pilot, not the full rollout.",
+  "schematic": "Illustrations are schematics, not charts.",
+  "notes": {
+    "before": {
+      "header": "Before: Production data",
+      "description": "How can production orders become usable data about equipment effectiveness? The work needed to connect manufacturing processes with the people operating them."
+    },
+    "intervention": {
+      "header": "My contribution: Build and pilot",
+      "description": "I designed, implemented and operated manufacturing execution software with the team: web, mobile and TV interfaces for scheduling, master data and OEE."
+    },
+    "result": {
+      "header": "Result: Software in use",
+      "description": "The software served 200+ users across the total deployment. A defined pilot acquired order-based OEE data on 3 HEPA lines in 2 factories within 9 months."
+    },
+    "evidence": {
+      "header": "Where the figures come from",
+      "description": "Manufacturing execution software connects production planning with work on the factory floor. OEE means overall equipment effectiveness. Here, the pilot concerned acquiring that data per production order; no percentage improvement in OEE is claimed. Basis: CV for deployment and pilot scope; professional profile for work on scheduling, OEE dashboards and master data. Selected first-person accounts, cross-checked against my CV and professional profile. These describe my contribution within teams, not independently audited results."
+    }
+  }
+}

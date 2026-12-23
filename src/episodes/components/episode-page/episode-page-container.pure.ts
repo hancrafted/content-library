@@ -3,6 +3,7 @@ import {
   type EpisodeRef,
   type ExplorablePageRef,
   type GuideRef,
+  type LandingPageRef,
   type TemplateRef,
 } from '@/content-store/catalogue/episode-id.pure';
 import { TOC_COLLAPSED_ATTR, type TocItem, type TocSection } from '@/shared/lib/table-of-contents.pure';
@@ -75,6 +76,7 @@ export function pageClassOf(title: TitleBand): string {
   return `${fillsHeaderBand(title) ? '-mt-(--header-block)' : 'mt-6'} ${INSET_CLASSES} ${TOC_RESERVE_CLASS}`;
 }
 
-export function sourceFolderOf(page: EpisodeRef | TemplateRef | ExplorablePageRef | GuideRef): string {
+export function sourceFolderOf(page: EpisodeRef | TemplateRef | ExplorablePageRef | GuideRef | LandingPageRef): string {
+  if (page.kind === 'landing') return 'src/page-assembly/landing';
   return `src/episodes/${folderOf(page)}`;
 }

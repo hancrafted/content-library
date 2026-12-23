@@ -116,6 +116,9 @@ function animationControls(scene: Scene, timeline: gsap.core.Timeline, pile: Pil
       if (isStopped() || timeline.time() >= ENVELOPE_BURST_AT) return;
       timeline.seek('burst', false).play();
     },
+    skipIntro: () => {
+      timeline.progress(1);
+    },
     finish: () => {
       if (isStopped()) return;
       timeline.progress(1);

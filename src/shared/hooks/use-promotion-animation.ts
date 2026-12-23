@@ -12,6 +12,7 @@ function mountAnimation(element: HTMLElement, animation: RefObject<Timeline | nu
   const active = createPromotionTimeline(element);
   animation.current = active;
   active.setDraining(draining.current);
+  if (hasPlayed(element)) active.skipIntro();
   window.addEventListener('resize', active.finish);
   window.addEventListener('beforeprint', active.finish);
   const stopVisibility = watchVisibility(element, active);
@@ -25,8 +26,9 @@ function mountAnimation(element: HTMLElement, animation: RefObject<Timeline | nu
 }
 
 function watchVisibility(element: HTMLElement, active: Timeline) {
+  const slide = element.closest('[data-slide]') ?? element;
   const update = () => {
-    const bounds = element.getBoundingClientRect();
+    const bounds = slide.getBoundingClientRect();
     active.suspend(document.hidden || bounds.bottom <= 0 || bounds.top >= window.innerHeight);
   };
   window.addEventListener('scroll', update, { passive: true });
@@ -36,6 +38,11 @@ function watchVisibility(element: HTMLElement, active: Timeline) {
     window.removeEventListener('scroll', update);
     document.removeEventListener('visibilitychange', update);
   };
+}
+
+// decision: docs/decision-records/0012-slide-header-and-play-once-motion.md
+function hasPlayed(element: HTMLElement): boolean {
+  return element.closest<HTMLElement>('[data-entry]')?.dataset.entry === 'done';
 }
 
 export function usePromotionAnimation(root: RefObject<HTMLElement | null>, draining: PaperDrain) {

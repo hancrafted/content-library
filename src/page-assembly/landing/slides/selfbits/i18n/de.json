@@ -1,0 +1,45 @@
+{
+  "title": "Selfbits",
+  "heading": "Nach der Demo kommt der Einsatz.",
+  "caption": "Founding Engineer bei Selfbits",
+  "metric": "5",
+  "unit": "Werke in Europa",
+  "phases": {
+    "before": {
+      "label": "Vorher",
+      "title": "Daten im Werk",
+      "caption": "Aufträge sollten zu nutzbaren OEE-Daten werden."
+    },
+    "intervention": {
+      "label": "Mein Beitrag",
+      "title": "Bauen und pilotieren",
+      "caption": "Web-, Mobil- und TV-Software, gebaut und betrieben."
+    },
+    "result": {
+      "label": "Ergebnis",
+      "title": "Software im Einsatz",
+      "caption": "200+ Nutzer, 3 HEPA-Linien in 9 Monaten pilotiert."
+    }
+  },
+  "scope": "Umfang & Zeitraum",
+  "scopeNote": "5 Fabriken und 200+ Nutzer bezeichnen den gesamten Einsatz laut Lebenslauf. Der Neunmonats-Meilenstein gilt für den Pilot mit 3 Linien in 2 Fabriken, nicht für den gesamten Rollout.",
+  "schematic": "Schematische Illustrationen, keine Diagramme.",
+  "notes": {
+    "before": {
+      "header": "Vorher: Daten im Werk",
+      "description": "Wie werden aus Produktionsaufträgen nutzbare Daten zur Anlageneffektivität? Dafür mussten Fertigungsprozesse und die Menschen an den Anlagen zusammengebracht werden."
+    },
+    "intervention": {
+      "header": "Mein Beitrag: Bauen und pilotieren",
+      "description": "Ich konzipierte, entwickelte und betrieb mit dem Team ein Manufacturing Execution System: Web-, Mobil- und TV-Oberflächen für Planung, Stammdaten und OEE."
+    },
+    "result": {
+      "header": "Ergebnis: Software im Einsatz",
+      "description": "Die Software erreichte insgesamt 200+ Nutzer. Ein abgegrenzter Pilot erfasste auftragsbezogene OEE-Daten an 3 HEPA-Linien in 2 Fabriken innerhalb von 9 Monaten."
+    },
+    "evidence": {
+      "header": "Woher die Zahlen kommen",
+      "description": "Ein Manufacturing Execution System verbindet Produktionsplanung und Fabrikalltag. OEE steht für Overall Equipment Effectiveness, also Gesamtanlageneffektivität. Im Pilot ging es um die Datenerfassung je Produktionsauftrag; eine prozentuale OEE-Steigerung wird hier nicht behauptet. Grundlage: Lebenslauf zu Einsatz und Pilotumfang; berufliches Profil zur Arbeit an Planung, OEE-Dashboards und Stammdaten. Ausgewählte eigene Erfahrungsberichte, abgeglichen mit meinem Lebenslauf und beruflichen Profil. Sie beschreiben meinen Beitrag im Team, keine unabhängig geprüften Ergebnisse."
+    }
+  }
+}

@@ -21,6 +21,7 @@ const PINNED = [
   'generated-episode-route-reaches-only-an-episode-record',
   'hooks-import-no-upper-tier',
   'hooks-reached-only-from-client',
+  'landing-slide-reaches-only-own-and-shared',
   'layers-never-import-app',
   'lib-imports-no-react',
   'lib-imports-no-upper-tier',
@@ -298,6 +299,10 @@ const SLIDES: Readonly<Record<string, Probe>> = {
   [`${CORE}/probe-sibling/probe-sibling.tsx`]: [],
   [`${PART}/uses-core.client.tsx`]: [`${CORE}/probe-core/probe-core`],
   [`${SLIDE}/uses-core.tsx`]: [`${CORE}/probe-core/probe-core`],
+  [`${LANDING}/slides/probe-slide/slide.tsx`]: [`${LANDING}/parts/probe`, 'src/episodes/components/slide-master/slide'],
+  [`${LANDING}/slides/probe-slide/reaches-other-slide.tsx`]: [`${LANDING}/slides/other-slide/slide`],
+  [`${LANDING}/slides/other-slide/slide.tsx`]: [],
+  [`${LANDING}/parts/probe.tsx`]: [],
   [`${SLIDE}/reaches-other-slide.tsx`]: ['src/episodes/probe/slides/other-slide/slide'],
   [`${SLIDE}/reaches-episode.tsx`]: ['src/episodes/probe/probe'],
   [`${SLIDE}/reaches-toc.tsx`]: ['src/shared/page-chrome/table-of-contents/toc'],
@@ -539,6 +544,18 @@ describe('failure cases', () => {
     expect(found).toEqual(expected);
   });
 
+  it('rejects a landing Slide importing another landing Slide', () => {
+    // ARRANGE
+    const slide = `${LANDING}/slides/probe-slide`;
+    const expected = [
+      `landing-slide-reaches-only-own-and-shared: ${slide}/reaches-other-slide.tsx -> ${LANDING}/slides/other-slide/slide.tsx`,
+    ];
+    // ACT
+    const found = from([`${slide}/slide.tsx`, `${slide}/reaches-other-slide.tsx`]);
+    // ASSERT
+    expect(found).toEqual(expected);
+  });
+
   it('rejects an upward edge, one area importing another, a route reaching an area but a generated one its Episode record, page assembly reaching past tier folders, a lib reaching React or a hook, a hook reached from a server file, shared reading the domain, the store reaching an area, and src/ and skills/ or tools/ meeting anywhere else', () => {
     // ARRANGE
     const expected = [
@@ -626,6 +643,7 @@ describe('failure cases', () => {
       `core-components-are-a-leaf: ${CORE}/probe-core/reaches-part.tsx -> src/episodes/components/slide-shared/statement.tsx`,
       `core-components-are-a-leaf: ${CORE}/probe-core/reaches-ui.tsx -> src/shared/components/ui/button.tsx`,
       `hooks-reached-only-from-client: ${PART}/reaches-hook.tsx -> src/shared/hooks/use-probe.ts`,
+      `landing-slide-reaches-only-own-and-shared: ${LANDING}/slides/probe-slide/reaches-other-slide.tsx -> ${LANDING}/slides/other-slide/slide.tsx`,
       `page-chrome-reached-only-from-page-assembly-or-container: ${SLIDE}/reaches-toc.tsx -> src/shared/page-chrome/table-of-contents/toc.tsx`,
       `shared-knows-no-domain: ${CORE}/probe-core/reaches-part.tsx -> src/episodes/components/slide-shared/statement.tsx`,
       `slide-client-reaches-only-hooks-and-lib: ${SLIDE}/reaches-core.client.tsx -> ${CORE}/probe-core/probe-core.tsx`,

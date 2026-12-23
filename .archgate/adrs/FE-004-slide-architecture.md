@@ -15,7 +15,7 @@ description: 'Read-first architecture map: tiers, Episode modules, static compos
 
 ## Context
 
-Map of shape and ownership. Rules stay with their owner (Episode page, imports, server/client, Slide wrapper, Context drawer), which wins on conflict.
+Map of shape and ownership. Each rule's owner wins on conflict.
 
 **Layers and tiers.** Imports only point down; inside a layer, `components/ → hooks/ → lib/`.
 
@@ -134,8 +134,9 @@ Rejected: visual schema (constrains Scenes), per-Episode containers (navigation 
 2. A Slide folder owns its Scene, widgets, logic, CSS, text, notes, Voice script; imports no other.
 3. `episodes/slide-pool/<slide>/`: content Slides ≥2 Episodes compose, never Title or section; only a Section imports one, via `@/`.
 4. `slide-master/` owns frame, layouts, record, kit and optional presentation types; `slide-shared/`, parts two Slides share.
-5. `episode-page/` owns the one container, composition mechanics and page-scoped presentation adapters; it feeds plain inputs to domain-free shared measurement. Page chrome: reached only from page assembly or the container.
+5. `episode-page/` owns the one container, composition mechanics and presentation adapters, feeding plain inputs to domain-free shared measurement. Page chrome: reached only from page assembly or the container.
 6. `episodes/templates/<slug>/`: Template composition, including Themes (Decision record 0026), not an Episode.
+7. `page-assembly/landing/`: the landing page, composed like an Episode in the one container, shared pieces in `parts/`. Not an Episode: no record or registry entry. Here, as its Slides show Episode cards.
 
 ### 4. One pass from Episode to page
 
@@ -206,14 +207,14 @@ Rejected: visual schema (constrains Scenes), per-Episode containers (navigation 
 **Negative:**
 
 1. **Two reads:** map, owner.
-2. **One more command:** text or Playlist edits need `npm run registry`.
+2. **One more command:** `npm run registry`.
 3. **Restatement:** owner rules recur here.
-4. **A pool fix travels:** a pool Slide change reaches every Episode that composes it; copy it out first to differ.
+4. **A pool fix travels:** to every composing Episode; copy it out first to differ.
 
 **Risks:**
 
-1. **Map drifts from the tree.** **Mitigation:** `files:` globs fail when folders move; review updates this map.
-2. **Summary contradicts its owner.** **Mitigation:** Decision 1 makes the owner win; review fixes the map.
+1. **Map drifts from the tree.** **Mitigation:** `files:` globs fail when folders move; review.
+2. **Summary contradicts its owner.** **Mitigation:** the owner wins; review.
 
 ## Compliance and Enforcement
 

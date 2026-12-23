@@ -26,7 +26,7 @@ describe('exported landing hero', () => {
     const hero = $('[data-promotion-hero]');
     const words = hero.find('[data-caption-word]');
     // ASSERT
-    expect(hero.find('h1').text()).toBe(headline);
+    expect($('[data-slide="top"] h1 .sr-only').text()).toBe(headline);
     expect(hero.find('[data-hero-caption]').text()).toBe(caption);
     expect(words.attr('style')).toBeUndefined();
     expect(hero.attr('data-animated')).toBeUndefined();

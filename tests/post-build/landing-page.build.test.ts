@@ -27,84 +27,60 @@ describe('landing page post-build structure', () => {
   });
 
   it.each(LANDING_PAGES)(
-    'renders the complete landing structure for locale $locale, its identified sections in page order after the id-less hero',
+    'opens on a Title slide and renders every Section and page of the outline in order for $locale',
     ({ url }) => {
+      // ACT
       const $ = getPage(url);
-
-      expect($('main[data-testid="landing-page"]').length).toBe(1);
-
-      expect($('#ink-edge-liquid').length).toBe(1);
-
-      expect($('#services').length).toBe(1);
-
-      const desktopSlides = $('#services [data-method="true"] article[data-method-slide]');
-      expect(desktopSlides.length).toBe(5);
-
-      const steps = desktopSlides.map((_, el) => $(el).attr('data-method-slide')).get();
-      expect(steps).toEqual(['01', '02', '03', '04', '05']);
-
-      expect($('#about').length).toBe(1);
-      expect($('#narrative-bridge').length).toBe(0);
-
-      const sections = $('main > section[id]')
-        .map((_, el) => $(el).attr('id'))
+      const slides = $('[data-slide]')
+        .map((_, el) => $(el).attr('data-slide'))
         .get();
-      expect(sections).toEqual(['episodes', 'services', 'about']);
+      // ASSERT
+      expect(slides).toEqual([
+        'top',
+        'episodes',
+        'episodes--featured-episodes',
+        'services',
+        'services--people-first',
+        'services--reason-backwards',
+        'services--outcomes-over-methods',
+        'services--obsolete-by-design',
+        'services--fast-feedback',
+        'about',
+        'about--rib-software',
+        'about--audi',
+        'about--selfbits',
+        'contact',
+      ]);
+      expect($('h1').length).toBe(1);
+      expect($('[data-slot="toc"]').length).toBe(1);
     },
   );
 
-  it.each(LANDING_PAGES)('shows every About outcome in a collapsible case summary for $locale', ({ url, locale }) => {
+  it.each(LANDING_PAGES)('repeats no id for $locale', ({ url }) => {
+    // ACT
+    const $ = getPage(url);
+    const ids = $('[id]')
+      .map((_, el) => $(el).attr('id'))
+      .get();
+    // ASSERT
+    expect(ids.filter((id, index) => ids.indexOf(id) !== index)).toEqual([]);
+  });
+
+  it.each(LANDING_PAGES)('shows every case outcome and its three phases at rest for $locale', ({ url, locale }) => {
     // ARRANGE
     const expected =
       locale === 'de'
-        ? {
-            outcomes: [
-              ['RIB Software', '~5', 'Monate'],
-              ['Audi', '30', 'Minuten'],
-              ['Selfbits', '5', 'Werke'],
-            ],
-            newTab: 'neuen Tab',
-          }
-        : {
-            outcomes: [
-              ['RIB Software', '~5', 'months'],
-              ['Audi', '30', 'minutes'],
-              ['Selfbits', '5', 'factories'],
-            ],
-            newTab: 'new tab',
-          };
-    const linkedInUrl = 'https://www.linkedin.com/in/han-che/';
-    const blankTarget = '_blank';
-    const safeRel = ['noopener', 'noreferrer'];
-    const caseCount = expected.outcomes.length;
-    const initiallyOpenCaseCount = 1;
-    const initiallyOpenCaseIndex = 0;
-    const openAttribute = 'open';
-    const maximumWordsPerSummary = 30;
-
+        ? { 'rib-software': '~5 Monate', audi: '30 Minuten', selfbits: '5 Werke' }
+        : { 'rib-software': '~5 months', audi: '30 minutes', selfbits: '5 factories' };
     // ACT
     const $ = getPage(url);
-    const about = $('#about');
-    const cases = about.find('article');
-    const caseDetails = cases.children('details');
-    const caseSummaries = caseDetails.children('summary');
-    const openCases = caseDetails.filter('[open]');
-    const profile = about.find(`a[href="${linkedInUrl}"]`);
-
     // ASSERT
-    expect(cases.length).toBe(caseCount);
-    expected.outcomes.forEach((outcomes, index) => {
-      const summaryText = caseSummaries.eq(index).text().replace(/\s+/g, ' ');
-      outcomes.forEach((text) => expect(summaryText).toContain(text));
-      expect(summaryText.trim().split(/\s+/).length).toBeLessThanOrEqual(maximumWordsPerSummary);
+    Object.entries(expected).forEach(([slug, outcome]) => {
+      const page = $(`[id="about--${slug}"]`);
+      const metric = page.find('[data-target="metric"]');
+      expect(`${metric.find('strong').text()} ${metric.find('span').text()}`).toContain(outcome);
+      expect(page.find('[data-phase]').length).toBe(3);
     });
-    expect(caseDetails.length).toBe(caseCount);
-    expect(caseSummaries.length).toBe(caseCount);
-    expect(openCases.length).toBe(initiallyOpenCaseCount);
-    expect(caseDetails.eq(initiallyOpenCaseIndex).attr('open')).toBe(openAttribute);
-    expect(profile.attr('target')).toBe(blankTarget);
-    safeRel.forEach((rel) => expect(profile.attr('rel')).toContain(rel));
-    expect(profile.text()).toContain(expected.newTab);
   });
 
   it.each(LANDING_PAGES)('links the three social profiles from the header for $locale', ({ url, locale }) => {
@@ -134,20 +110,19 @@ describe('landing page post-build structure', () => {
     });
   });
 
-  it.each(LANDING_PAGES)('closes on a contact footer with the booking page and email for $locale', ({ url }) => {
+  it.each(LANDING_PAGES)('closes on a contact page with the booking page and email for $locale', ({ url }) => {
     // ARRANGE
     const booking = 'https://calendar.app.google/8KDKbsMjwtDPYTyQ7';
     const email = 'hi@hancrafted.net';
-    const blankTarget = '_blank';
     // ACT
     const $ = getPage(url);
-    const footer = $('body > footer[data-testid="contact-footer"]');
-    const link = footer.find('a[data-testid="contact-booking"]');
+    const contact = $('#contact');
+    const link = contact.find('a[data-testid="contact-booking"]');
     // ASSERT
-    expect(footer.length).toBe(1);
     expect(link.attr('href')).toBe(booking);
-    expect(link.attr('target')).toBe(blankTarget);
-    expect(footer.find('[data-testid="contact-email"]').text()).toBe(email);
+    expect(link.attr('target')).toBe('_blank');
+    expect(contact.find('[data-testid="contact-email"]').text()).toBe(email);
+    expect($('footer[data-testid="landing-footer"]').length).toBe(1);
   });
 
   it.each(LANDING_PAGES)('keeps every header link once, behind a menu button below lg, for $locale', ({ url }) => {
@@ -169,32 +144,17 @@ describe('landing page post-build structure', () => {
     singleCopies.forEach((id) => expect($(`[data-testid="${id}"]`).length).toBe(1));
   });
 
-  it.each(LANDING_PAGES)('keeps the fuller case evidence in native disclosures for $locale', ({ url, locale }) => {
+  it.each(LANDING_PAGES)('keeps the fuller case evidence in the Speaker notes for $locale', ({ url, locale }) => {
     // ARRANGE
-    const expected =
+    const evidence =
       locale === 'de'
-        ? {
-            phases: ['Vorher', 'Mein Beitrag', 'Ergebnis'],
-            evidence: ['6–8 Wochen', '6 Monaten', '200+', '3 HEPA-Linien', '2 Fabriken', '9 Monaten'],
-          }
-        : {
-            phases: ['Before', 'My contribution', 'Result'],
-            evidence: ['6–8 weeks', '6 months', '200+', '3 HEPA lines', '2 factories', '9 months'],
-          };
-    const expectedCount = 3;
-
+        ? ['6–8 Wochen', '6 Monaten', '200+', '3 HEPA-Linien', '2 Fabriken', '9 Monaten']
+        : ['6–8 weeks', '6 months', '200+', '3 HEPA lines', '2 factories', '9 months'];
     // ACT
     const $ = getPage(url);
-    const cases = $('#about article');
-    const caseDetails = cases.children('details');
-    const evidenceDetails = caseDetails.find('details');
-    const detailText = caseDetails.text();
-
+    const text = $('[data-slot="episode-page"]').text();
     // ASSERT
-    expect(caseDetails.length).toBe(expectedCount);
-    expect(evidenceDetails.length).toBe(expectedCount);
-    expected.phases.forEach((phase) => expect(detailText).toContain(phase));
-    expected.evidence.forEach((fact) => expect(detailText).toContain(fact));
+    evidence.forEach((fact) => expect(text).toContain(fact));
   });
 
   function episodeHref(slug: string, locale: string): string {
@@ -213,9 +173,11 @@ describe('landing page post-build structure', () => {
       const $ = getPage(url);
       const expected = FEATURED.map((slug) => episodeHref(slug, locale));
 
-      expect(hrefsIn($, '#episodes [data-episode-spotlight]')).toEqual(expected);
-      expect($('#episodes [data-episode-spotlight] [data-card-variant="lead"]').length).toBe(1);
-      expect($('#episodes [data-episode-spotlight] [data-episode-status="upcoming"]').length).toBe(0);
+      expect(hrefsIn($, '#episodes--featured-episodes [data-episode-spotlight]')).toEqual(expected);
+      expect($('#episodes--featured-episodes [data-episode-spotlight] [data-card-variant="lead"]').length).toBe(1);
+      expect($('#episodes--featured-episodes [data-episode-spotlight] [data-episode-status="upcoming"]').length).toBe(
+        0,
+      );
     },
   );
 
@@ -227,7 +189,7 @@ describe('landing page post-build structure', () => {
       const expected = { lead: ['button'], side: ['button', 'button'] };
       // ACT
       const cues = (variant: string) =>
-        $(`#episodes [data-card-variant="${variant}"] [data-open-cue]`)
+        $(`#episodes--featured-episodes [data-card-variant="${variant}"] [data-open-cue]`)
           .map((_, el) => $(el).attr('data-open-cue'))
           .get();
       // ASSERT
@@ -242,7 +204,7 @@ describe('landing page post-build structure', () => {
     // ARRANGE
     const $ = getPage(url);
     // ACT
-    const date = $('#episodes [data-card-variant="lead"] time[data-episode-date]');
+    const date = $('#episodes--featured-episodes [data-card-variant="lead"] time[data-episode-date]');
     // ASSERT
     expect({ dateTime: date.attr('datetime'), text: date.text() }).toEqual(expected);
   });
@@ -253,8 +215,10 @@ describe('landing page post-build structure', () => {
       const $ = getPage(url);
       const expectedBrowseHref = `${basePath}${locale === 'de' ? '/de/episodes/' : '/episodes/'}`;
 
-      expect($('#episodes [data-episode-browse]').length).toBe(0);
-      expect($('#episodes a[data-testid="landing-browse-episodes-link"]').attr('href')).toBe(expectedBrowseHref);
+      expect($('#episodes--featured-episodes [data-episode-browse]').length).toBe(0);
+      expect($('#episodes--featured-episodes a[data-testid="landing-browse-episodes-link"]').attr('href')).toBe(
+        expectedBrowseHref,
+      );
     },
   );
 });
