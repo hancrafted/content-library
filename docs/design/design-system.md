@@ -95,7 +95,7 @@ Heading level and visual size are separate. The h1/h2/h3 elements follow the Epi
 
 | Role       | Utility           | Value                            | Line height | Used for                                                                   |
 | ---------- | ----------------- | -------------------------------- | ----------- | -------------------------------------------------------------------------- |
-| hero       | `text-hero`       | `clamp(2.5rem, 5.2vw, 4.5rem)`   | 1.05        | landing hero and Title slide, through `HeroTitle` only                     |
+| hero       | `text-hero`       | `clamp(2.5rem, 5.2vw, 4.5rem)`   | 1.05        | Title slide, through `HeroTitle` only                                      |
 | heading    | `text-heading`    | `clamp(2.25rem, 4.2vw, 3.75rem)` | 1.1         | section slide titles                                                       |
 | subheading | `text-subheading` | `clamp(1.875rem, 3.4vw, 3rem)`   | 1.15        | page slide titles                                                          |
 | body       | `text-body`       | `1rem`                           | 1.6         | everything else: prose, page chrome, Context drawer, cards, buttons, links |
@@ -165,7 +165,7 @@ Edits are not saved. **Copy changed** exports only the tokens you changed, as a 
 
 ## Legacy
 
-The landing page, `ai-token-economy` and `maintaining-markdown-for-ai` predate these rules and sit on a legacy list, `src/shared/design-system/legacy.json`, which the lint config and Archgate both read. Legacy files are exempt from E2 and the raw-value rules, not from E1 and E3. The list only shrinks: touching one of these files is the moment to migrate it.
+The landing hero, `ai-token-economy` and `maintaining-markdown-for-ai` predate these rules and sit on a legacy list, `src/shared/design-system/legacy.json`, which the lint config and Archgate both read. Legacy files are exempt from E2 and the raw-value rules, not from E1 and E3. The list only shrinks: touching one of these files is the moment to migrate it.
 
 ## Motion
 

@@ -4,8 +4,8 @@ id: FE-009
 title: 'Slide Wrapper and Scene'
 domain: frontend
 rules: false
-files: ['src/episodes/**', 'src/shared/hooks/**', 'src/shared/lib/reading-line.pure*.ts']
-paths: ['src/episodes/**', 'src/shared/hooks/**', 'src/shared/lib/reading-line.pure*.ts']
+files: ['src/episodes/**', 'src/page-assembly/landing/**', 'src/shared/hooks/**', 'src/shared/lib/reading-line.pure*.ts']
+paths: ['src/episodes/**', 'src/page-assembly/landing/**', 'src/shared/hooks/**', 'src/shared/lib/reading-line.pure*.ts']
 description: 'Wrapper owns mechanics, stable geometry and local presentation hosts; Scene owns creativity in Backdrop and Foreground. One Content area owns insets, the server wrapper never clips, SlideMount drops far Scenes with height kept, one observer owns zones, and local layers stay below chrome.'
 ---
 
@@ -161,8 +161,6 @@ The five local layers stay ordered inside their isolating wrapper below chrome. 
 2. **Lint:** `new IntersectionObserver` refused outside the Slide observer and the reveal hook (§5.1).
 3. **Post-build test:** Content area grid, portal root, wrappers as isolated grid children, Backdrops assistively hidden and absent in print, no three-column grid, static anchors (§2, §3, §7); art `<use>` without `href`, under a loading root (§4.3).
 4. **Browser check:** DOM numbers at 375, 1100 and 1440px, drawer beside/over/closed: viewport-wide Backdrop, Foreground clear of chrome (§2, §7).
-
-**Exception (§5.1):** the landing About-card reveal hook observes once, then disconnects; no page-service report or zone write.
 
 **Review:** pause duties (§6); no Episode reveal hook (§5); unclipped wrappers; container-only mount/observer reach (§4, §5); free Scenes except tokens, §6–§8 and Decision record 0012; ordered local layers (§8); full-interval Scene-independent hosts (§3, §4, §7); one tone/cleanup adapter, preserved active-Slide authority (§6). **Browser:** far Scenes absent without height jumps, loops pause/resume, separate simultaneous edge hosts.
 

@@ -1,0 +1,16 @@
+{
+  "promise": "You get to 10x your productivity — if you learn to <plan>plan,</plan> <spec>spec</spec> and <review>review,</review> …",
+  "promotion": "Promoted by AI",
+  "episodes": "Explore why",
+  "open": "Open your promotion",
+  "skip": "Stop animation",
+  "motionHint": "Move toward Explore why to start clearing the workload; hover or focus it to clear it fully. Move away to let it grow again.",
+  "tasks": {
+    "bug": "DEADLINE",
+    "ticket": "TASK",
+    "release": "DEPLOY",
+    "tests": "PROJECT",
+    "spec": "PLAN",
+    "review": "CODE REVIEW"
+  }
+}

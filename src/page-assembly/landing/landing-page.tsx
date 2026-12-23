@@ -1,24 +1,32 @@
-import { AboutSection } from '@/page-assembly/landing/about-section';
-import { ContactFooter } from '@/page-assembly/landing/contact-footer';
-import { EpisodesSection } from '@/page-assembly/landing/episodes-section';
-import { HeroSection } from '@/page-assembly/landing/hero-section';
-import { MethodSection } from '@/page-assembly/landing/method-section';
+import { LANDING_PAGE } from '@/content-store/catalogue/episode-id.pure';
+import { EpisodePageContainer } from '@/episodes/components/episode-page/episode-page-container';
 import { landingJsonLd } from '@/page-assembly/lib/structured-data.pure';
 import { JsonLdScript } from '@/shared/components/json-ld';
 import type { Locale } from '@/shared/lib/locale.pure';
 import { SITE_URL } from '@/shared/lib/site-url';
+import { ROUTES } from '@/shared/lib/static-routes';
+import { FooterBar } from '@/shared/page-chrome/footer/footer-bar';
+import { landing } from './landing';
 
+function LandingFooter({ locale }: { locale: Locale }) {
+  return (
+    <footer data-testid="landing-footer" className="pr-(--inset-r) pl-(--inset-l)">
+      <FooterBar locale={locale} />
+    </footer>
+  );
+}
+
+// decision: FE-004 §3
 export function LandingPage({ locale }: { locale: Locale }) {
   return (
     <>
-      <main data-testid="landing-page" className="flex flex-col min-h-screen">
-        <JsonLdScript data={landingJsonLd(SITE_URL, locale)} />
-        <HeroSection locale={locale} />
-        <EpisodesSection locale={locale} />
-        <MethodSection locale={locale} />
-        <AboutSection locale={locale} />
-      </main>
-      <ContactFooter locale={locale} />
+      <JsonLdScript data={landingJsonLd(SITE_URL, locale)} />
+      <EpisodePageContainer
+        locale={locale}
+        page={LANDING_PAGE}
+        episode={landing}
+        frame={{ route: ROUTES.home, footer: <LandingFooter locale={locale} /> }}
+      />
     </>
   );
 }

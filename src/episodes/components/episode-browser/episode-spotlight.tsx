@@ -5,9 +5,9 @@ import type { CardHeadingLevel } from '@/shared/components/ui/card-variant.pure'
 import type { Locale } from '@/shared/lib/locale.pure';
 
 function placement(isLead: boolean, sideCount: number): string {
-  if (!isLead) return sideCount === 1 ? 'md:col-span-2 lg:col-span-1' : '';
-  if (sideCount === 0) return 'md:col-span-2';
-  return sideCount === 1 ? 'md:col-span-2 lg:col-span-1' : 'md:col-span-2 lg:col-span-1 lg:row-span-2';
+  if (!isLead) return sideCount === 1 ? '@xl:col-span-2 @2xl:col-span-1' : '';
+  if (sideCount === 0) return '@xl:col-span-2';
+  return sideCount === 1 ? '@xl:col-span-2 @2xl:col-span-1' : '@xl:col-span-2 @2xl:col-span-1 @2xl:row-span-2';
 }
 
 interface SpotlightProps {
@@ -22,17 +22,19 @@ export function EpisodeSpotlight({ cards, locale, labels, headingLevel }: Spotli
   if (lead === null) return null;
   const shared = { locale, labels, headingLevel, showFormat: showsFormat(cards) };
   return (
-    <div data-episode-spotlight className="grid gap-4 md:grid-cols-2 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
-      <EpisodeCardView card={lead} variant="lead" className={placement(true, side.length)} {...shared} />
-      {side.map((card) => (
-        <EpisodeCardView
-          key={card.slug}
-          card={card}
-          variant="compact"
-          className={placement(false, side.length)}
-          {...shared}
-        />
-      ))}
+    <div data-episode-spotlight className="@container">
+      <div className="grid gap-4 @xl:grid-cols-2 @2xl:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
+        <EpisodeCardView card={lead} variant="lead" className={placement(true, side.length)} {...shared} />
+        {side.map((card) => (
+          <EpisodeCardView
+            key={card.slug}
+            card={card}
+            variant="compact"
+            className={placement(false, side.length)}
+            {...shared}
+          />
+        ))}
+      </div>
     </div>
   );
 }

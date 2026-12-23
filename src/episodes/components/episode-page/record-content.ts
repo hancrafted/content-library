@@ -1,4 +1,4 @@
-import { ownRouteOf, type ComposedId } from '@/content-store/catalogue/record-routes';
+import { ownRouteOf, type PageId } from '@/content-store/catalogue/record-routes';
 import {
   episodeMinutes,
   localizeSlide,
@@ -30,7 +30,7 @@ export type TranslatorOf = (namespace: string) => Promise<RuntimeTranslator>;
 
 export interface PageContext {
   readonly translatorOf: TranslatorOf;
-  readonly id: ComposedId;
+  readonly id: PageId;
   readonly route?: string;
 }
 

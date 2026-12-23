@@ -1,7 +1,14 @@
 import { LOCALES, type Locale } from '@/shared/lib/locale.pure';
 import { ROUTES } from '@/shared/lib/static-routes';
 import type { TemplateType } from '../schemas/fields';
-import type { EpisodeRef, ExplorablePageRef, GuideRef, StandaloneRef, TemplateRef } from './episode-id.pure';
+import type {
+  EpisodeRef,
+  ExplorablePageRef,
+  GuideRef,
+  LandingPageRef,
+  StandaloneRef,
+  TemplateRef,
+} from './episode-id.pure';
 import { EPISODE_IDS, EXPLORABLE_PAGE_SLUGS, GUIDE_SLUGS, TEMPLATE_SLUGS } from './episode-ids.generated';
 import { EVENT_SLUGS } from './event-slugs.generated';
 
@@ -37,6 +44,8 @@ export type EpisodesPathSlug = EpisodeId;
 
 export type ComposedId = EpisodeId | TemplateSlug | ExplorablePageSlug | GuideSlug;
 
+export type PageId = ComposedId | LandingPageRef['id'];
+
 export function isEpisodesPathSlug(slug: string): slug is EpisodesPathSlug {
   return isEpisodeId(slug);
 }
@@ -45,7 +54,7 @@ export function episodeRoute(slug: EpisodesPathSlug): string {
   return `${ROUTES.episodes}/${slug}`;
 }
 
-export function ownRouteOf(id: ComposedId): string {
+export function ownRouteOf(id: PageId): string {
   if (!isEpisodeId(id)) throw new Error(`The page "${id}" hands in its own route`);
   return episodeRoute(id);
 }

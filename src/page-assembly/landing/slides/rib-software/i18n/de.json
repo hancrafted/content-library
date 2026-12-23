@@ -1,0 +1,45 @@
+{
+  "title": "RIB Software",
+  "heading": "Ein Team, das nicht auf den Chef wartet.",
+  "caption": "Engineering Manager bei RIB Software",
+  "metric": "~5",
+  "unit": "Monate bis zum selbstständigen Scrum",
+  "phases": {
+    "before": {
+      "label": "Vorher",
+      "title": "Ein Gatekeeper",
+      "caption": "Jede Entscheidung wartete auf eine Person."
+    },
+    "intervention": {
+      "label": "Mein Beitrag",
+      "title": "Gemeinsam entscheiden",
+      "caption": "Gemeinsame Planung, Kapazität, Peer Review."
+    },
+    "result": {
+      "label": "Ergebnis",
+      "title": "Eigenständiges Team",
+      "caption": "Nach ca. 5 Monaten trug sich das Team selbst."
+    }
+  },
+  "scope": "Umfang & Zeitraum",
+  "scopeNote": "Rund fünf Monate Teamentwicklung. „Organisiert sich selbst“ bezieht sich auf den Teamalltag, nicht auf eine Organisation ohne Führung.",
+  "schematic": "Schematische Illustrationen, keine Diagramme.",
+  "notes": {
+    "before": {
+      "header": "Vorher: Ein Gatekeeper",
+      "description": "Refinement, Schätzungen, Aufgabenverteilung und Reviews liefen bei einem Gatekeeper zusammen. Dem Team fehlte die Verantwortung, um eigenständig voranzukommen."
+    },
+    "intervention": {
+      "header": "Mein Beitrag: Gemeinsam entscheiden",
+      "description": "Ich coachte gemeinsames Refinement und Schätzen, machte Kapazität sichtbar und baute Peer Review auf. Teammitglieder übernahmen Planung und eigene Scrum-Rituale."
+    },
+    "result": {
+      "header": "Ergebnis: Eigenständiges Team",
+      "description": "Nach ca. 5 Monaten lief der Scrum-Alltag weitgehend ohne meine Anwesenheit. Verteilte Verantwortung wurde zur täglichen Praxis."
+    },
+    "evidence": {
+      "header": "Woher die Zahlen kommen",
+      "description": "Mein Beitrag war keine weitere Freigabeinstanz. Ich unterstützte das Team dabei, gemeinsam zu verfeinern und zu schätzen, seine Kapazität zu kommunizieren und Abhängigkeiten mit anderen Teams zu klären. Peer Review gab Kolleginnen und Kollegen einen Rahmen, um Entscheidungen gemeinsam zu tragen. Grundlage: eigene Praxisnotizen; Rolle als Engineering Manager und fünfmonatige Transformation im Lebenslauf. Ausgewählte eigene Erfahrungsberichte, abgeglichen mit meinem Lebenslauf und beruflichen Profil. Sie beschreiben meinen Beitrag im Team, keine unabhängig geprüften Ergebnisse."
+    }
+  }
+}

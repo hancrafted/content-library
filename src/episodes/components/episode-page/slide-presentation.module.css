@@ -117,6 +117,16 @@
   max-width: var(--slide-title-caption-measure, 40rem);
 }
 
+.configured[data-slot='title-slide'][data-header-band]:not([data-inverse]) [data-slot='slide-header'] h1 {
+  max-width: var(--slide-title-measure, none);
+}
+
+.configured[data-slot='title-slide'][data-header-band]:not([data-inverse])
+  [data-slot='slide-header']
+  [data-target='caption'] {
+  max-width: var(--slide-title-caption-measure, none);
+}
+
 .decoration {
   pointer-events: none;
 }

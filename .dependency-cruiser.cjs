@@ -75,6 +75,8 @@ const EPISODE_REACH = [
 const SLIDE_FOLDER =
   '^src/episodes/((?:by-event/[^/]+|templates|explorable-pages|guides)/[^/]+/slides|(?!components/|lib/|hooks/)[^/]+/slides|slide-pool)/([^/]+)/';
 const OWN_SLIDE_FOLDER = '^src/episodes/$1/$2/';
+// A Slide of the landing page, `page-assembly/landing/slides/<slide>/` (FE-004 §3); the capture group names the Slide.
+const LANDING_SLIDE = '^src/page-assembly/landing/slides/([^/]+)/';
 // The Slide pool: content Slides several Episodes compose (FE-004 §3).
 const SLIDE_POOL = '^src/episodes/slide-pool/';
 // A Section file, `<ep>/sections/<section-slug>.ts`, named after its section slide; the second capture group names it.
@@ -215,6 +217,23 @@ module.exports = {
         'A Slide folder (episodes/<ep>/slides/<slide>/, or a pool Slide, episodes/slide-pool/<slide>/) imports only its own files and the global shared locations: src/episodes/components/slide-master/, src/episodes/components/slide-shared/, src/explorables/, src/shared/components/ui/, src/shared/hooks/, src/shared/lib/, src/episodes/hooks/ and src/episodes/lib/. Never another Slide, a pool Slide included, the Episode file, or anything else Episode-local; a part two Slides share moves to src/episodes/components/slide-shared/ (FE-007).',
       from: { path: SLIDE_FOLDER },
       to: { pathNot: [OWN_SLIDE_FOLDER, ...SLIDE_SHARED_REACH, 'node_modules'], dependencyTypesNot: ['core'] },
+    },
+    {
+      name: 'landing-slide-reaches-only-own-and-shared',
+      severity: 'error',
+      comment:
+        "A landing Slide folder (page-assembly/landing/slides/<slide>/) imports only its own files, landing/parts/, what an Episode's Slide may import, the Episode cards and the social links: never another Slide or the composition (FE-004 §3).",
+      from: { path: LANDING_SLIDE },
+      to: {
+        pathNot: [
+          '^src/page-assembly/landing/(slides/$1|parts)/',
+          '^src/episodes/components/episode-(browser|card)/',
+          '^src/shared/page-chrome/social-links',
+          ...SLIDE_SHARED_REACH,
+          'node_modules',
+        ],
+        dependencyTypesNot: ['core'],
+      },
     },
     {
       name: 'slide-pool-reached-only-from-sections',

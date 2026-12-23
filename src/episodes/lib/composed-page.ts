@@ -1,4 +1,10 @@
-import type { EpisodeRef, ExplorablePageRef, GuideRef, TemplateRef } from '@/content-store/catalogue/episode-id.pure';
+import type {
+  EpisodeRef,
+  ExplorablePageRef,
+  GuideRef,
+  LandingPageRef,
+  TemplateRef,
+} from '@/content-store/catalogue/episode-id.pure';
 import type { EpisodeId, ExplorablePageSlug, GuideSlug, TemplateSlug } from '@/content-store/catalogue/record-routes';
 
 // decision: FE-004 §4
@@ -7,6 +13,8 @@ export type ComposedPage =
   | TemplateRef<TemplateSlug>
   | ExplorablePageRef<ExplorablePageSlug>
   | GuideRef<GuideSlug>;
+
+export type ContainerPage = ComposedPage | LandingPageRef;
 
 export function entryOf<T>(
   byKind: Readonly<Record<ComposedPage['kind'], Readonly<Record<string, T>>>>,

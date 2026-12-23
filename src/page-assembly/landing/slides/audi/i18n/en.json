@@ -1,0 +1,45 @@
+{
+  "title": "Audi",
+  "heading": "Less meeting. More deciding.",
+  "caption": "Tech Lead at XL2, for Audi",
+  "metric": "30",
+  "unit": "minutes saved per meeting, on average",
+  "phases": {
+    "before": {
+      "label": "Before",
+      "title": "Legacy approval",
+      "caption": "Brief: rebuild the Excel approval flow."
+    },
+    "intervention": {
+      "label": "My contribution",
+      "title": "Model the process",
+      "caption": "Stakeholder sessions became a state model."
+    },
+    "result": {
+      "label": "Result",
+      "title": "Digital sign-off",
+      "caption": "A core-process demo, meetings 30 min shorter."
+    }
+  },
+  "scope": "Scope & timing",
+  "scopeNote": "6–8 weeks refers to the working core-process demo. The initial release took 6 months. The 30-minute figure is the average meeting reduction, not a demo benchmark.",
+  "schematic": "Illustrations are schematics, not charts.",
+  "notes": {
+    "before": {
+      "header": "Before: Legacy approval",
+      "description": "The final approval before serial production depended on a legacy process. The starting request was to reproduce the existing Excel workflow."
+    },
+    "intervention": {
+      "header": "My contribution: Model the process",
+      "description": "With an architect colleague, I worked through stakeholder sessions, state diagrams and a relational data model. We built one core process end to end."
+    },
+    "result": {
+      "header": "Result: Digital sign-off",
+      "description": "The core-process demo made the model tangible. The digitisation effort also shortened approval meetings by an average of 30 minutes."
+    },
+    "evidence": {
+      "header": "Where the figures come from",
+      "description": "State transitions gave stakeholders a model in their own domain language. The demo ran on pre-production with data import and export, side by side with the existing tool. It was a concrete basis for agreement on how the process should work. Basis: personal accomplishment notes for the demo; CV for the six-month initial release and average meeting reduction. Selected first-person accounts, cross-checked against my CV and professional profile. These describe my contribution within teams, not independently audited results."
+    }
+  }
+}

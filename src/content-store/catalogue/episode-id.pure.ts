@@ -92,6 +92,11 @@ export function guideRef<Slug extends string>(slug: Slug): GuideRef<Slug> {
   return { kind: 'guide', id: slug, slug };
 }
 
+// decision: FE-004 §3
+export const LANDING_PAGE = { kind: 'landing', id: 'landing', slug: 'landing' } as const;
+
+export type LandingPageRef = typeof LANDING_PAGE;
+
 export function folderOf(page: EpisodeRef | TemplateRef | ExplorablePageRef | GuideRef): string {
   if (page.kind === 'template') return `${TEMPLATES_FOLDER}/${page.slug}`;
   if (page.kind === 'guide') return `${GUIDES_FOLDER}/${page.slug}`;

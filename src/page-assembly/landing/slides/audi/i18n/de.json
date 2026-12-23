@@ -1,0 +1,45 @@
+{
+  "title": "Audi",
+  "heading": "Weniger Meeting. Mehr entscheiden.",
+  "caption": "Tech Lead bei XL2, für Audi",
+  "metric": "30",
+  "unit": "Minuten weniger pro Meeting, im Schnitt",
+  "phases": {
+    "before": {
+      "label": "Vorher",
+      "title": "Gewachsene Freigabe",
+      "caption": "Gewünscht: der Excel-Ablauf als Software."
+    },
+    "intervention": {
+      "label": "Mein Beitrag",
+      "title": "Prozess modellieren",
+      "caption": "Aus Terminen wurde ein Zustandsmodell."
+    },
+    "result": {
+      "label": "Ergebnis",
+      "title": "Digital freigeben",
+      "caption": "Kernprozess-Demo, Meetings 30 Min. kürzer."
+    }
+  },
+  "scope": "Umfang & Zeitraum",
+  "scopeNote": "6–8 Wochen gelten für die lauffähige Kernprozess-Demo. Der erste Release erfolgte nach 6 Monaten. Die 30 Minuten sind die durchschnittliche Meeting-Verkürzung, kein Demo-Benchmark.",
+  "schematic": "Schematische Illustrationen, keine Diagramme.",
+  "notes": {
+    "before": {
+      "header": "Vorher: Gewachsene Freigabe",
+      "description": "Die letzte Freigabe vor der Serienproduktion hing an einem gewachsenen Prozess. Der erste Wunsch: den bestehenden Excel-Ablauf nachbauen."
+    },
+    "intervention": {
+      "header": "Mein Beitrag: Prozess modellieren",
+      "description": "Mit einem Architekturkollegen erarbeitete ich in Stakeholder-Terminen Zustandsdiagramme und ein relationales Datenmodell. Wir setzten einen Kernprozess durchgängig um."
+    },
+    "result": {
+      "header": "Ergebnis: Digital freigeben",
+      "description": "Die Kernprozess-Demo machte das Modell greifbar. Die Digitalisierung verkürzte Freigabemeetings zudem im Durchschnitt um 30 Minuten."
+    },
+    "evidence": {
+      "header": "Woher die Zahlen kommen",
+      "description": "Zustandsübergänge machten den Prozess in der Fachsprache der Stakeholder sichtbar. Die Demo lief auf der Vorproduktionsumgebung mit Datenimport und -export, neben dem bestehenden Werkzeug. Damit gab es eine konkrete Grundlage, um sich über den Ablauf zu verständigen. Grundlage: eigene Praxisnotizen zur Demo; Lebenslauf zum ersten Release nach sechs Monaten und zur durchschnittlichen Meeting-Verkürzung. Ausgewählte eigene Erfahrungsberichte, abgeglichen mit meinem Lebenslauf und beruflichen Profil. Sie beschreiben meinen Beitrag im Team, keine unabhängig geprüften Ergebnisse."
+    }
+  }
+}

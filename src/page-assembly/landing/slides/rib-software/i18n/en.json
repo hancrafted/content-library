@@ -1,0 +1,45 @@
+{
+  "title": "RIB Software",
+  "heading": "A team that doesn't wait for its manager.",
+  "caption": "Engineering Manager at RIB Software",
+  "metric": "~5",
+  "unit": "months to self-running Scrum",
+  "phases": {
+    "before": {
+      "label": "Before",
+      "title": "One gatekeeper",
+      "caption": "Every decision queued behind one person."
+    },
+    "intervention": {
+      "label": "My contribution",
+      "title": "Shared decisions",
+      "caption": "Shared planning, capacity and peer review."
+    },
+    "result": {
+      "label": "Result",
+      "title": "Independent team",
+      "caption": "The team ran its own Scrum in ~5 months."
+    }
+  },
+  "scope": "Scope & timing",
+  "scopeNote": "About five months of team development. “Runs itself” refers to day-to-day team routines, not an organisation without leadership.",
+  "schematic": "Illustrations are schematics, not charts.",
+  "notes": {
+    "before": {
+      "header": "Before: One gatekeeper",
+      "description": "Refinement, estimates, assignments and reviews converged on one gatekeeper. The team had too little ownership to move independently."
+    },
+    "intervention": {
+      "header": "My contribution: Shared decisions",
+      "description": "I coached shared refinement and estimation, made capacity explicit and built peer review. Team members took responsibility for planning and their own Scrum rituals."
+    },
+    "result": {
+      "header": "Result: Independent team",
+      "description": "In ~5 months, the team was running its own Scrum rituals with little need for me to be in the room. Distributed ownership became daily practice."
+    },
+    "evidence": {
+      "header": "Where the figures come from",
+      "description": "My intervention was not another approval layer. I helped the team refine and estimate together, communicate its capacity and unblock work with other teams. Peer review gave colleagues a way to build agreement and carry decisions themselves. Basis: personal accomplishment notes; Engineering Manager role and five-month transformation recorded in my CV. Selected first-person accounts, cross-checked against my CV and professional profile. These describe my contribution within teams, not independently audited results."
+    }
+  }
+}

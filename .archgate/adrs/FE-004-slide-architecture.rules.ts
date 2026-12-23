@@ -1,7 +1,7 @@
 /// <reference path="../rules.d.ts" />
 
-const CODE_GLOBS = ['src/episodes/**/*.ts', 'src/episodes/**/*.tsx'];
-const ALL_GLOBS = [...CODE_GLOBS, 'src/episodes/**/*.css'];
+const COMPOSITIONS = ['src/episodes', 'src/page-assembly/landing'];
+const ALL_GLOBS = COMPOSITIONS.flatMap((root) => ['ts', 'tsx', 'css'].map((ext) => `${root}/**/*.${ext}`));
 const TEST_FILE_RE = /\.(?:test|spec)\.tsx?$/;
 const PRESENTATION_OPEN_RE = /(?:\bpresentation\s*[:=]|\bSlidePresentation\s*=)\s*\{/g;
 const TONE_KEY_RE = /(?:^|[\s,{])tone\s*:/;
